@@ -1,13 +1,14 @@
-padme-adc collects programs to use stand-alone ADC modules from CAEN using a RaspberryPi.
+The **padme-adc** package collects programs to use stand-alone ADC modules from CAEN using a RaspberryPi.
 
-Software requirements:
+### Installation procedure
 
 - Install Raspbian OS and create a directory for CAEN software
 ```
 pi@padmerasp2:~ $ mkdir CAEN
 pi@padmerasp2:~ $ cd CAEN
 ```
-- Install kernel headers needed for USB driver
+N.B. if you use `emacs`, you have to install it with `sudo apt-get install emacs`
+- Install kernel headers (needed to compile the CAEN USB driver below)
 ```
 pi@padmerasp2:~/CAEN $ sudo apt-get install raspberrypi-kernel-headers
 ```
@@ -19,7 +20,7 @@ pi@padmerasp2:~/CAEN/CAENUSBdrvB-1.5.2 $ make
 pi@padmerasp2:~/CAEN/CAENUSBdrvB-1.5.2 $ sudo make install
 pi@padmerasp2:~/CAEN/CAENUSBdrvB-1.5.2 $ cd ..
 ```
-- Obtain precompiled CAENDigitizer libraries for ARM (need to ask CAEN)
+- Obtain precompiled CAENDigitizer libraries for ARM (need to directly contact CAEN)
 ```
 pi@padmerasp2:~/CAEN $ ls -l lib
 totale 256
@@ -41,7 +42,7 @@ totale 244
 -rwxr-xr-x 1 pi pi   800 nov 27  2017 CAENVMEoslib.h
 -rwxr-xr-x 1 pi pi 17786 nov 27  2017 CAENVMEtypes.h
 ```
-- Use git to obtain latest version of the padme-adc package
+- Use git to obtain latest version of the `padme-adc` package (you can use `https` if you are not planning to change the code)
 ```
 pi@padmerasp2:~ $ git clone ssh://git@github.com/PADME-Experiment/padme-adc.git
 Cloning into 'padme-adc'...
@@ -67,7 +68,7 @@ pi@padmerasp2:~/padme-adc $ emacs padme-adc-config.sh
 export CAENDIR="/home/pi/CAEN"
 ...
 ```
-- Configure the enviroment and compile PadmeADC
+- Configure the enviroment and compile `PadmeADC.exe`
 ```
 pi@padmerasp2:~/padme-adc $ . padme-adc-config.sh
 pi@padmerasp2:~/padme-adc $ cd PadmeADC
