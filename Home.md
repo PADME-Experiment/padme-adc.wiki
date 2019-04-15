@@ -40,14 +40,36 @@ totale 244
 -rwxr-xr-x 1 pi pi 62594 nov 27  2017 CAENVMElib.h
 -rwxr-xr-x 1 pi pi   800 nov 27  2017 CAENVMEoslib.h
 -rwxr-xr-x 1 pi pi 17786 nov 27  2017 CAENVMEtypes.h
-
 ```
-Once all libraries/headers are in place, edit `padme-adc-config.sh` and point `CAENDIR` to top directory containing `lib` and `include` subdirectories.
-
-Now you can compile PadmeADC with:
-
+- Use git to obtain latest version of the padme-adc package
 ```
-. padme-adc-config.sh
-cd PadmeADC
-make
+pi@padmerasp2:~ $ git clone ssh://git@github.com/PADME-Experiment/padme-adc.git
+Cloning into 'padme-adc'...
+The authenticity of host 'github.com (192.30.253.112)' can't be established.
+RSA key fingerprint is SHA256:nThbg6kXUpJWGl7E1IGOCspRomTxdCARLviKw6E5SY8.
+Are you sure you want to continue connecting (yes/no)? yes
+Warning: Permanently added 'github.com,192.30.253.112' (RSA) to the list of known hosts.
+Enter passphrase for key '/home/pi/.ssh/id_rsa':
+remote: Enumerating objects: 33, done.
+remote: Counting objects: 100% (33/33), done.
+remote: Compressing objects: 100% (26/26), done.
+remote: Total 33 (delta 3), reused 32 (delta 2), pack-reused 0
+Ricezione degli oggetti: 100% (33/33), 35.92 KiB | 0 bytes/s, done.
+Risoluzione dei delta: 100% (3/3), done.
+```
+- Edit `padme-adc-config.sh` and point `CAENDIR` to top directory containing `lib` and `include` subdirectories.
+```
+pi@padmerasp2:~ $ cd padme-adc
+pi@padmerasp2:~/padme-adc $ emacs padme-adc-config.sh
+...
+# This directory contains the lib and include directories needed
+# to access to CAEN digitizer libraries
+export CAENDIR="/home/pi/CAEN"
+...
+```
+- Configure the enviroment and compile PadmeADC
+```
+pi@padmerasp2:~/padme-adc $ . padme-adc-config.sh
+pi@padmerasp2:~/padme-adc $ cd PadmeADC
+pi@padmerasp2:~/padme-adc/PadmeADC $ make
 ```
