@@ -75,4 +75,13 @@ export CAENDIR="/home/pi/CAEN"
 pi@padmerasp2:~/padme-adc $ . padme-adc-config.sh
 pi@padmerasp2:~/padme-adc $ cd PadmeADC
 pi@padmerasp2:~/padme-adc/PadmeADC $ make
+gcc -fPIC -DLINUX -O2 -g -Wall -Iinclude -I/home/pi/CAEN/include -c -o obj/DAQ.o src/DAQ.c
+gcc -fPIC -DLINUX -O2 -g -Wall -Iinclude -I/home/pi/CAEN/include -c -o obj/ZSUP.o src/ZSUP.c
+gcc -fPIC -DLINUX -O2 -g -Wall -Iinclude -I/home/pi/CAEN/include -c -o obj/Config.o src/Config.c
+gcc -fPIC -DLINUX -O2 -g -Wall -Iinclude -I/home/pi/CAEN/include -c -o obj/FAKE.o src/FAKE.c
+gcc -fPIC -DLINUX -O2 -g -Wall -Iinclude -I/home/pi/CAEN/include -c -o obj/PEvent.o src/PEvent.c
+gcc -fPIC -DLINUX -O2 -g -Wall -Iinclude -I/home/pi/CAEN/include -c -o obj/Signal.o src/Signal.c
+gcc -fPIC -DLINUX -O2 -g -Wall -Iinclude -I/home/pi/CAEN/include -c -o obj/PadmeADC.o src/PadmeADC.c
+gcc -fPIC -DLINUX -O2 -g -Wall -Iinclude -I/home/pi/CAEN/include -c -o obj/Tools.o src/Tools.c
+gcc  -o PadmeADC.exe obj/DAQ.o obj/ZSUP.o obj/Config.o obj/FAKE.o obj/PEvent.o obj/Signal.o obj/PadmeADC.o obj/Tools.o -L/home/pi/CAEN/lib -lCAENDigitizer -lm
 ```
