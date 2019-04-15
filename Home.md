@@ -2,17 +2,19 @@ The **padme-adc** package collects programs to use stand-alone ADC modules from 
 
 ### Installation procedure
 
-- Install Raspbian OS and create a directory for CAEN software
+- Install Raspbian OS. After installation make sure to update the OS and install some extra packets needed for padme-adc
+```
+pi@padmerasp2:~ $ sudo apt-get update
+pi@padmerasp2:~ $ sudo apt-get upgrade
+pi@padmerasp2:~ $ sudo apt-get install emacs
+pi@padmerasp2:~ $ sudo apt-get install raspberrypi-kernel-headers
+```
+- Create a directory for CAEN software
 ```
 pi@padmerasp2:~ $ mkdir CAEN
 pi@padmerasp2:~ $ cd CAEN
 ```
-N.B. if you use `emacs`, you have to install it with `sudo apt-get install emacs`
-- Install kernel headers (needed to compile the CAEN USB driver below)
-```
-pi@padmerasp2:~/CAEN $ sudo apt-get install raspberrypi-kernel-headers
-```
-- Download Linux version of USB driver from CAEN site (file CAENUSBdrvB-1.5.2.tgz) then compile and install it
+- Download Linux version of USB driver from CAEN site (file `CAENUSBdrvB-1.5.2.tgz`) then compile and install it
 ```
 pi@padmerasp2:~/CAEN $ tar -xzvf CAENUSBdrvB-1.5.2.tgz
 pi@padmerasp2:~/CAEN $ cd CAENUSBdrvB-1.5.2
